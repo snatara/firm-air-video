@@ -36,25 +36,21 @@ jobs:
               exit 1
             fi
             edge-tts --voice "en-IN-PrabhatNeural" --text "$line" --write-media "build/audio_$i.mp3"
-            ffmpeg -y \
-              -f lavfi -i "color=c=white:s=1280x720:r=30" \
-              -loop 1 -i "$IMG" \
-              -i "build/audio_$i.mp3" \
-              -filter_complex "[1:v]scale=1280:720:force_original_aspect_ratio=decrease[fg];[0:v][fg]overlay=(W-w)/2:(H-h)/2:shortest=1,format=yuv420p[v]" \
-              -map "[v]" -map 2:a \
+            ffmpeg -y -loop 1 -i "$IMG" -i "build/audio_$i.mp3" \
               -c:v libx264 -tune stillimage -c:a aac -b:a 192k -ar 44100 -ac 2 -pix_fmt yuv420p \
+              -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=30" \
               -shortest "build/part_$i.mp4"
             echo "file 'part_$i.mp4'" >> build/list.txt
             if [ "$i" -eq 9 ] && [ -n "$SAMPLE_FILE" ]; then
               if ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 "$SAMPLE_FILE" | grep -q "audio"; then
                 ffmpeg -y -i "$SAMPLE_FILE" \
                   -c:v libx264 -c:a aac -b:a 192k -ar 44100 -ac 2 -pix_fmt yuv420p \
-                  -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30" \
+                  -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=30" \
                   "build/sample_norm.mp4"
               else
                 ffmpeg -y -i "$SAMPLE_FILE" -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 \
                   -c:v libx264 -c:a aac -b:a 192k -pix_fmt yuv420p \
-                  -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30" \
+                  -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=30" \
                   -shortest "build/sample_norm.mp4"
               fi
               echo "file 'sample_norm.mp4'" >> build/list.txt
