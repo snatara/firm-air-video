@@ -1,1 +1,54 @@
+name: Build Firm Air Video
 
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'slide*.png'
+      - 'slides/**'
+      - 'script.txt'
+      - 'sample_*'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FFmpeg & Edge-TTS
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install edge-tts
+
+      - name: Generate Audio & Stitch Video
+        run: |
+          mkdir -p build
+          SAMPLE_FILE=$(ls sample_*.mp4 2>/dev/null | head -n 1)
+          i=1
+          while IFS= read -r line || [ -n "$line" ]; do
+            [ -z "$line" ] && continue
+            IMG="slide${i}.png"
+            [ ! -f "$IMG" ] && IMG="slides/slide${i}.png"
+            edge-tts --voice "en-IN-PrabhatNeural" --text "$line" --write-media "build/audio_$i.mp3"
+            ffmpeg -y -loop 1 -i "$IMG" -i "build/audio_$i.mp3" \
+              -c:v libx264 -tune stillimage -c:a aac -b:a 192k -ar 44100 -ac 2 -pix_fmt yuv420p \
+              -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30" \
+              -shortest "build/part_$i.mp4"
+            echo "file 'part_$i.mp4'" >> build/list.txt
+            if [ "$i" -eq 9 ] && [ -n "$SAMPLE_FILE" ]; then
+              ffmpeg -y -i "$SAMPLE_FILE" -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 \
+                -c:v libx264 -c:a aac -b:a 192k -pix_fmt yuv420p \
+                -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30" \
+                -shortest "build/sample_norm.mp4"
+              echo "file 'sample_norm.mp4'" >> build/list.txt
+            fi
+            i=$((i+1))
+          done < script.txt
+
+          ffmpeg -y -f concat -safe 0 -i build/list.txt -c copy firm_air_overview.mp4
+
+      - name: Upload Finished MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: firm-air-presentation-video
+          path: firm_air_overview.mp4
