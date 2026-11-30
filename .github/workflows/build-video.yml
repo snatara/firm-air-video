@@ -23,6 +23,7 @@ jobs:
       - name: Generate Audio & Stitch Video
         run: |
           mkdir -p build
+          rm -f build/list.txt
           SAMPLE_FILE=$(ls sample_*.mp4 2>/dev/null | head -n 1 || true)
           i=1
           while IFS= read -r line || [ -n "$line" ]; do
@@ -35,9 +36,13 @@ jobs:
               exit 1
             fi
             edge-tts --voice "en-IN-PrabhatNeural" --text "$line" --write-media "build/audio_$i.mp3"
-            ffmpeg -y -loop 1 -i "$IMG" -i "build/audio_$i.mp3" \
+            ffmpeg -y \
+              -f lavfi -i "color=c=white:s=1280x720:r=30" \
+              -loop 1 -i "$IMG" \
+              -i "build/audio_$i.mp3" \
+              -filter_complex "[1:v]scale=1280:720:force_original_aspect_ratio=decrease[fg];[0:v][fg]overlay=(W-w)/2:(H-h)/2:shortest=1,format=yuv420p[v]" \
+              -map "[v]" -map 2:a \
               -c:v libx264 -tune stillimage -c:a aac -b:a 192k -ar 44100 -ac 2 -pix_fmt yuv420p \
-              -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30" \
               -shortest "build/part_$i.mp4"
             echo "file 'part_$i.mp4'" >> build/list.txt
             if [ "$i" -eq 9 ] && [ -n "$SAMPLE_FILE" ]; then
