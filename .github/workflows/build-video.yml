@@ -41,10 +41,17 @@ jobs:
               -shortest "build/part_$i.mp4"
             echo "file 'part_$i.mp4'" >> build/list.txt
             if [ "$i" -eq 9 ] && [ -n "$SAMPLE_FILE" ]; then
-              ffmpeg -y -i "$SAMPLE_FILE" -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 \
-                -c:v libx264 -c:a aac -b:a 192k -pix_fmt yuv420p \
-                -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30" \
-                -shortest "build/sample_norm.mp4"
+              if ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 "$SAMPLE_FILE" | grep -q "audio"; then
+                ffmpeg -y -i "$SAMPLE_FILE" \
+                  -c:v libx264 -c:a aac -b:a 192k -ar 44100 -ac 2 -pix_fmt yuv420p \
+                  -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30" \
+                  "build/sample_norm.mp4"
+              else
+                ffmpeg -y -i "$SAMPLE_FILE" -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 \
+                  -c:v libx264 -c:a aac -b:a 192k -pix_fmt yuv420p \
+                  -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30" \
+                  -shortest "build/sample_norm.mp4"
+              fi
               echo "file 'sample_norm.mp4'" >> build/list.txt
             fi
             i=$((i+1))
