@@ -23,12 +23,17 @@ jobs:
       - name: Generate Audio & Stitch Video
         run: |
           mkdir -p build
-          SAMPLE_FILE=$(ls sample_*.mp4 2>/dev/null | head -n 1)
+          SAMPLE_FILE=$(ls sample_*.mp4 2>/dev/null | head -n 1 || true)
           i=1
           while IFS= read -r line || [ -n "$line" ]; do
+            line=$(echo "$line" | tr -d '\r')
             [ -z "$line" ] && continue
             IMG="slide${i}.png"
             [ ! -f "$IMG" ] && IMG="slides/slide${i}.png"
+            if [ ! -f "$IMG" ]; then
+              echo "Missing image for slide $i"
+              exit 1
+            fi
             edge-tts --voice "en-IN-PrabhatNeural" --text "$line" --write-media "build/audio_$i.mp3"
             ffmpeg -y -loop 1 -i "$IMG" -i "build/audio_$i.mp3" \
               -c:v libx264 -tune stillimage -c:a aac -b:a 192k -ar 44100 -ac 2 -pix_fmt yuv420p \
