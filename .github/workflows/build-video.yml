@@ -1,0 +1,48 @@
+name: Build Firm Air Video
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'slides/**'
+      - 'script.txt'
+      - 'sample_video.mp4'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FFmpeg & Edge-TTS
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install edge-tts
+
+      - name: Generate Audio & Stitch Video
+        run: |
+          mkdir -p build
+          i=1
+          while IFS= read -r line || [ -n "$line" ]; do
+            [ -z "$line" ] && continue
+            edge-tts --voice "en-IN-PrabhatNeural" --text "$line" --write-media "build/audio_$i.mp3"
+            ffmpeg -y -loop 1 -i "slides/slide${i}.png" -i "build/audio_$i.mp3" \
+              -c:v libx264 -tune stillimage -c:a aac -b:a 192k -pix_fmt yuv420p \
+              -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2" \
+              -shortest "build/part_$i.mp4"
+            echo "file 'part_$i.mp4'" >> build/list.txt
+            if [ "$i" -eq 9 ] && [ -f "sample_video.mp4" ]; then
+              ffmpeg -y -i "sample_video.mp4" -c:v libx264 -c:a aac -ar 44100 -ac 2 \
+                -vf "scale=1280:720" "build/sample_norm.mp4"
+              echo "file 'sample_norm.mp4'" >> build/list.txt
+            fi
+            i=$((i+1))
+          done < script.txt
+
+          ffmpeg -y -f concat -safe 0 -i build/list.txt -c copy firm_air_overview.mp4
+
+      - name: Upload Finished MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: firm-air-presentation-video
+          path: firm_air_overview.mp4
