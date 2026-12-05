@@ -1,1 +1,85 @@
-
+{
+  "deck_id": "GRT-2026-27-2440",
+  "brand": "Cl~airity · உடை",
+  "entity": "M/s. PranaWeave (UDYAM-TN-02-0525976)",
+  "patent_application": "IN 202641139652",
+  "defaults": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "onyx",
+    "format": "mp3",
+    "target_wpm": 140,
+    "style_prompt": "Speak in a calm, authoritative, measured presenter tone suitable for a university entrepreneurship grant review for the Head of Department at CED, Anna University. Moderate pace (~140 words per minute), clear enunciation on acronyms, technical terms, and financial figures, with brief natural pauses between sentences. Read only the script field verbatim."
+  },
+  "slides": [
+    {
+      "slide_number": 1,
+      "id": "slide_01",
+      "title": "Welcome & Woven Cloth Banner",
+      "audio_file": "audio/slide_01.mp3",
+      "script": "Good day, and welcome. I am Natarajan Subramanian, presenting Cl-airty Udai on behalf of M/s. PranaWeave, UDYAM-TN-02-0525976, for the Head of Department briefing at the Centre for Entrepreneurship Development, Anna University, under Grant Reference G-R-T hyphen two zero two six hyphen two seven hyphen two four four zero and Indian Patent Application two zero two six four one one three nine six five two. Moving from chemical suppression to structural respiration."
+    },
+    {
+      "slide_number": 2,
+      "id": "slide_02",
+      "title": "Industry Bottleneck",
+      "audio_file": "audio/slide_02.mp3",
+      "script": "Conventional workwear faces three pressing bottlenecks. First, dense synthetic fabrics trap heat and sweat during demanding shifts. Second, two thousand twenty-six to two thousand twenty-seven P-F-A-S restrictions and P-F-Hx-A export pressures challenge mills relying on legacy fluorochemical treatments. Third, solar-dependent smart textiles lose power in indoor sensor dead-zones where natural sunlight is unavailable."
+    },
+    {
+      "slide_number": 3,
+      "id": "slide_03",
+      "title": "Patented Architecture",
+      "audio_file": "audio/slide_03.mp3",
+      "script": "Protected under Indian Patent Application two zero two six four one one three nine six five two, Cl-airty replaces chemical crutches with structural respiration. The architecture combines helical micro-channels and micro-pneumatic stems for passive convective airflow, a tri-component chitosan, myrobalan tannin, and algal bio-coating, indoor ionic sweat harvesting without sunlight, and one hundred percent soil biodegradability."
+    },
+    {
+      "slide_number": 4,
+      "id": "slide_04",
+      "title": "CED Round 1 Selected · Prototype Execution",
+      "audio_file": "audio/slide_04.mp3",
+      "script": "Selected in C-E-D Round one under Grant Reference G-R-T hyphen two zero two six hyphen two seven hyphen two four four zero, M/s. PranaWeave is advancing a disciplined pro-forma prototype and validation protocol."
+    },
+    {
+      "slide_number": 5,
+      "id": "slide_05",
+      "title": "Active Stage-3 Deliverables & Scientific Baseline Integrity",
+      "audio_file": "audio/slide_05.mp3",
+      "script": "Our active Stage-three deliverables enforce strict scientific baseline integrity. On the governance side, we align around a signed parameter letter, an executed pro-forma invoice, and blind swatch coding. On the scientific side, we state zero unverified claims ahead of lab testing, compare treated swatches directly against controls, and verify zero Cap-ex fit on existing stenter and dye lines."
+    },
+    {
+      "slide_number": 6,
+      "id": "slide_06",
+      "title": "Prototype Validation Test Matrix",
+      "audio_file": "audio/slide_06.mp3",
+      "script": "Our validation test matrix pairs accredited standards with specialized partners: air permeability under A-S-T-M D seven three seven and I-S-O nine two three seven with S-A-J, S-I-T-R-A, or S-G-S; perspiration fastness under I-S-O one zero five dash E zero four with a N-A-B-L-accredited laboratory; ionic sweat output via bio-electrochemical assay with C-B-T at Anna University; and soil biodegradation under I-S-O one one seven two one or soil burial."
+    },
+    {
+      "slide_number": 7,
+      "id": "slide_07",
+      "title": "Prototype-to-Pilot Roadmap (2027)",
+      "audio_file": "audio/slide_07.mp3",
+      "script": "Execution follows four stage-gated milestones across two thousand twenty-seven: Gate one in Q-one two thousand twenty-seven for baseline swatch metrics and Form two patent lock; Gate two in March two thousand twenty-seven for zero Cap-ex bill-of-materials freeze across split weaving and toll bio-coating; Gate three in Q-two two thousand twenty-seven for a five-hundred-unit pilot batch; and Gate four in H-two two thousand twenty-seven for a five-thousand-unit scale-up and mill licensing."
+    },
+    {
+      "slide_number": 8,
+      "id": "slide_08",
+      "title": "Tamil Nadu Cluster Fit (Tiruppur, Erode & Karur)",
+      "audio_file": "audio/slide_08.mp3",
+      "script": "Across Tamil Nadu's Tiruppur, Erode, and Karur textile clusters, Cl-airty supports zero mill Cap-ex drop-in adoption, P-F-A-S-free export compliance, an approximate four hundred twenty rupee target scale cost of goods sold per unit, and an asset-light licensing and contract toll manufacturing model."
+    },
+    {
+      "slide_number": 9,
+      "id": "slide_09",
+      "title": "Marketability, Thermodynamics & Circular Fund Momentum",
+      "audio_file": "audio/slide_09.mp3",
+      "script": "A one-thousand-plus manufacturer acceptance contour anchors our marketability and thermodynamics shift. Wave one bill of materials aligns Wing one structural respiration with Wing two bio-sensing, targeting roughly four hundred twenty rupees scale cost per unit. Circular fund momentum shifts capital from margin thinning to compounding value—moving from forty-two lakh rupees in Year one across two thousand five hundred units, to one point six five crore rupees in Year two across ten thousand units."
+    },
+    {
+      "slide_number": 10,
+      "id": "slide_10",
+      "title": "CED Anna University & Founder Closing",
+      "audio_file": "audio/slide_10.mp3",
+      "script": "At C-E-D Anna University under Grant Reference G-R-T hyphen two zero two six hyphen two seven hyphen two four four zero, we look forward to incubation onboarding, C-B-T ionic validation, and the E-D-I-I-T-N Voucher A three-lakh-rupee pathway. Thank you—Natarajan Subramanian, Founder and Innovative Lead, M/s. PranaWeave, Ud-yam-T-N-zero-two-zero-five-two-five-nine-seven-six."
+    }
+  ]
+}
