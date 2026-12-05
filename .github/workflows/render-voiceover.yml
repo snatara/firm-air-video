@@ -1,1 +1,28 @@
+name: Render Slide Voice-Over
 
+on:
+  workflow_dispatch:
+
+jobs:
+  render-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Render per-slide MP3 voice-over clips
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python scripts/render_voiceover.py
+
+      - name: Upload generated MP3 clips as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: clairity-slide-voiceovers
+          path: audio/*.mp3
+          
