@@ -1,7 +1,7 @@
 import json
 import os
 from pathlib import Path
-from urllib import request
+from urllib import error, request
 
 API_KEY = os.environ.get("OPENAI_API_KEY")
 if not API_KEY:
@@ -32,8 +32,14 @@ def render_slide(slide: dict, defaults: dict) -> Path:
         method="POST",
     )
 
-    with request.urlopen(req, timeout=120) as resp:
-        out_path.write_bytes(resp.read())
+    try:
+        with request.urlopen(req, timeout=120) as resp:
+            out_path.write_bytes(resp.read())
+    except error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(
+            f"OpenAI API HTTP {exc.code} on slide {slide.get('slide_number')}: {body}"
+        ) from exc
 
     print(f"Rendered {out_path} (Slide {slide['slide_number']}: {slide['title']})")
     return out_path
